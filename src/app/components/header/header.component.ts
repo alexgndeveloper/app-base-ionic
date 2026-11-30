@@ -1,28 +1,31 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import {
+  IonBackButton,
+  IonButton,
+  IonButtons,
+  IonHeader,
+  IonIcon,
+  IonMenuButton,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/angular';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss'],
+  imports: [IonHeader, IonToolbar, IonButtons, IonBackButton, IonMenuButton, IonTitle, IonButton, IonIcon],
 })
-export class HeaderComponent implements OnInit {
-  // Titulo
-  @Input() title: string;
-  // Mostrar Boton de Atras
-  @Input() backButton = true;
-  // Mostrar Boton de Menu
-  @Input() menuButton = false;
-  // Icono del Boton, si no viene Icono no se muestra el boton
-  @Input() iconButton: string;
-  // Color del Boton
-  @Input() colorButton = 'secondary';
-  // Deshabilitar Boton
-  @Input() disabledButton = false;
-  // Evento Click del Boton
-  @Output() public clickButton = new EventEmitter<any>();
-
-  constructor() { }
-
-  ngOnInit() { }
-
+export class HeaderComponent {
+  public readonly title = input<string>();
+  // Muestra el botón de atrás
+  public readonly backButton = input(true);
+  // Muestra el botón del menú lateral
+  public readonly menuButton = input(false);
+  // Icono del botón de la derecha; si no se indica, no se muestra el botón
+  public readonly iconButton = input<string>();
+  // Texto accesible del botón de la derecha
+  public readonly labelButton = input<string>();
+  public readonly colorButton = input<string>();
+  public readonly disabledButton = input(false);
+  public readonly clickButton = output();
 }

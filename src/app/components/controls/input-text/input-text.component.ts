@@ -1,30 +1,23 @@
-import { Input } from '@angular/core';
-import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { Component, input } from '@angular/core';
+import type { FormControl } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
+import { IonIcon, IonInput, IonItem } from '@ionic/angular';
 
 @Component({
   selector: 'app-input-text',
   templateUrl: './input-text.component.html',
-  styleUrls: ['./input-text.component.scss'],
+  imports: [ReactiveFormsModule, IonItem, IonInput, IonIcon],
 })
-export class InputTextComponent implements OnInit {
-  // FormControl
-  @Input() control: FormControl = new FormControl();
-  // Label, tambien se usa para el Error
-  @Input() label: string;
-  // Posicion Label "fixed" | "floating" | "stacked" | undefined
-  @Input() labelPosition = 'floating';
-  // Nombre Icono
-  @Input() iconName: string;
-  // Posicion Icono 'start | 'end' | 'primary' | 'secondary'
-  @Input() iconPosition = 'start';
-  // Limpiar Input
-  @Input() cleanInput = true;
-  // Linea Item "full" | "inset" | "none" | undefined
-  @Input() linesItem = 'none';
-
-  constructor() { }
-
-  ngOnInit() { }
-
+export class InputTextComponent {
+  public readonly control = input.required<FormControl<string>>();
+  public readonly label = input.required<string>();
+  public readonly labelPlacement = input<'fixed' | 'floating' | 'stacked' | 'start' | 'end'>('floating');
+  public readonly type = input<'text' | 'email' | 'number' | 'tel' | 'url' | 'search'>('text');
+  // Nombre del icono (registrado en icons.ts)
+  public readonly iconName = input<string>();
+  public readonly iconPosition = input<'start' | 'end'>('start');
+  // Mensaje que se muestra cuando el campo es inválido y se ha tocado
+  public readonly errorText = input<string>();
+  public readonly clearInput = input(true);
+  public readonly lines = input<'full' | 'inset' | 'none'>('none');
 }

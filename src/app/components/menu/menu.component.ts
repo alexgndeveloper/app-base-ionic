@@ -1,29 +1,41 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import {
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonMenu,
+  IonMenuToggle,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/angular';
 
-import { HttpService } from 'src/app/services/http.service';
-import { AuthService } from 'src/app/services/auth.service';
-import { WebpathService } from 'src/app/services/webpath.service';
-
-import { OptionMenu } from 'src/app/models/option-menu.interface';
+import { AuthService } from '../../services/auth.service';
+import { MenuService } from '../../services/menu.service';
 
 @Component({
   selector: 'app-menu',
   templateUrl: './menu.component.html',
-  styleUrls: ['./menu.component.scss'],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    IonMenu,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonList,
+    IonMenuToggle,
+    IonItem,
+    IonIcon,
+    IonLabel,
+  ],
 })
-export class MenuComponent implements OnInit {
-
-  public optionsMenu: OptionMenu[] = [];
-
-  constructor(
-    private httpSrv: HttpService,
-    public authSrv: AuthService
-  ) { }
-
-  ngOnInit() {
-    this.httpSrv.getHttpClient(WebpathService.MENU, (responseOptionsMenu: OptionMenu[]) => {
-      this.optionsMenu = responseOptionsMenu;
-    }, true, false);
-  }
-
+export class MenuComponent {
+  protected readonly authService = inject(AuthService);
+  protected readonly options = toSignal(inject(MenuService).getOptions(), { initialValue: [] });
 }

@@ -1,23 +1,15 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-menu-button auto-hide="false" color="secondary" menu="first"></ion-menu-button>
-    </ion-buttons>
-    <ion-buttons slot="primary">
-      <ion-button routerLink="/" (click)="authSrv.logout()">
-        <ion-icon slot="icon-only" name="log-out-outline" color="secondary"></ion-icon>
-      </ion-button>
-    </ion-buttons>
+<app-header
+  title="Inicio"
+  [backButton]="false"
+  [menuButton]="true"
+  iconButton="log-out-outline"
+  labelButton="Cerrar sesión"
+  (clickButton)="authService.logout()"
+></app-header>
 
-    <ion-img src="assets/images/logo-dfm-lavaderos.png" style="height: 40px;"></ion-img>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content>
-  <ion-list>
-    <ion-item *ngFor="let option of optionsMenu" [routerLink]="option.redirecTo" lines="none" detail>
-      <ion-icon slot="start" [name]="option.icon"></ion-icon>
-      <ion-label>{{option.name}}</ion-label>
-    </ion-item>
-  </ion-list>
+<ion-content class="ion-padding">
+  <ion-text>
+    <h1>Hola, {{ authService.user()?.username }}</h1>
+    <p>Esta es la página de inicio de la plantilla. Añade aquí el contenido de tu app.</p>
+  </ion-text>
 </ion-content>

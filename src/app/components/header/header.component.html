@@ -1,14 +1,20 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/" text="" *ngIf="backButton"></ion-back-button>
-      <ion-menu-button auto-hide="false" color="secondary" menu="first" *ngIf="menuButton"></ion-menu-button>
+      @if (backButton()) {
+        <ion-back-button defaultHref="/" text=""></ion-back-button>
+      }
+      @if (menuButton()) {
+        <ion-menu-button [autoHide]="false"></ion-menu-button>
+      }
     </ion-buttons>
-    <ion-title>{{title}}</ion-title>
-    <ion-buttons slot="end" *ngIf="iconButton !== undefined">
-      <ion-button (click)="clickButton.emit()" [disabled]="disabledButton">
-        <ion-icon slot="icon-only" [name]="iconButton" [color]="colorButton"></ion-icon>
-      </ion-button>
-    </ion-buttons>
+    <ion-title>{{ title() }}</ion-title>
+    @if (iconButton(); as icon) {
+      <ion-buttons slot="end">
+        <ion-button [disabled]="disabledButton()" [attr.aria-label]="labelButton()" (click)="clickButton.emit()">
+          <ion-icon slot="icon-only" [name]="icon" [color]="colorButton()"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
   </ion-toolbar>
 </ion-header>

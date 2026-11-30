@@ -1,34 +1,22 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { Component, input } from '@angular/core';
+import type { FormControl } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
+import { IonIcon, IonInput, IonInputPasswordToggle, IonItem } from '@ionic/angular';
 
 @Component({
   selector: 'app-input-password',
   templateUrl: './input-password.component.html',
-  styleUrls: ['./input-password.component.scss'],
+  imports: [ReactiveFormsModule, IonItem, IonInput, IonInputPasswordToggle, IonIcon],
 })
-export class InputPasswordComponent implements OnInit {
-  // FormControl
-  @Input() control: FormControl = new FormControl();
-  // Label, tambien se usa para el Error
-  @Input() label = 'Contraseña';
-  // Posicion Label "fixed" | "floating" | "stacked" | undefined
-  @Input() labelPosition = 'floating';
-  // Nombre Icono
-  @Input() iconName = 'key-outline';
-  // Posicion Icono 'start | 'end' | 'primary' | 'secondary'
-  @Input() iconPosition = 'start';
-  // Limpiar Input
-  @Input() cleanInput = true;
-  // Linea Item "full" | "inset" | "none" | undefined
-  @Input() linesItem = 'none';
-  // Mostrar Contraseña
-  @Input() showPassword = true;
-
-  // Ocultar Password
-  public hide = true;
-
-  constructor() { }
-
-  ngOnInit() { }
-
+export class InputPasswordComponent {
+  public readonly control = input.required<FormControl<string>>();
+  public readonly label = input('Contraseña');
+  public readonly labelPlacement = input<'fixed' | 'floating' | 'stacked' | 'start' | 'end'>('floating');
+  // Nombre del icono (registrado en icons.ts)
+  public readonly iconName = input<string>('key-outline');
+  // Mensaje que se muestra cuando el campo es inválido y se ha tocado
+  public readonly errorText = input<string>();
+  // Muestra el botón para ver u ocultar la contraseña
+  public readonly showToggle = input(true);
+  public readonly lines = input<'full' | 'inset' | 'none'>('none');
 }
