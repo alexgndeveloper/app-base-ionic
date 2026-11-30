@@ -1,18 +1,12 @@
 // This file can be replaced during build by using the `fileReplacements` array.
-// `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
+// `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
   production: false,
-  // apiDFMLavaderos: 'https://192.168.200.173/LavaderoApi/api'
-  apiDFMLavaderos: 'http://192.168.200.161/RsaWebAPI/api'
+  // URL base de la API. Las peticiones a esta URL llevan el token de sesión.
+  apiUrl: 'http://localhost:3000/api',
+  // Modo de prueba: el login no llama a la API y acepta cualquier usuario y contraseña.
+  // Ponlo a false para probar contra la API real en desarrollo.
+  mockLogin: true,
 };
-
-/*
- * For easier debugging in development mode, you can import the following file
- * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.
- *
- * This import should be commented out in production mode because it will have a negative impact
- * on performance if an error is thrown.
- */
-// import 'zone.js/dist/zone-error';  // Included with Angular CLI.

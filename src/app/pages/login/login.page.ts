@@ -1,55 +1,55 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { IonCol, IonContent, IonGrid, IonHeader, IonRow, IonText, IonTitle, IonToolbar } from '@ionic/angular';
 
-import { AuthService } from 'src/app/services/auth.service';
-import { HttpService } from 'src/app/services/http.service';
-import { WebpathService } from 'src/app/services/webpath.service';
-
-import { User } from 'src/app/models/user.class';
-import { SystemService } from 'src/app/services/system.service';
+import { environment } from '../../../environments/environment';
+import { ButtonComponent } from '../../components/buttons/button/button.component';
+import { InputPasswordComponent } from '../../components/controls/input-password/input-password.component';
+import { InputTextComponent } from '../../components/controls/input-text/input-text.component';
+import { AppRoutes } from '../../constants/paths';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
+  imports: [
+    ReactiveFormsModule,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonGrid,
+    IonRow,
+    IonCol,
+    IonText,
+    InputTextComponent,
+    InputPasswordComponent,
+    ButtonComponent,
+  ],
 })
-export class LoginPage implements OnInit {
-  // Formulario
-  public formGroup: FormGroup;
+export class LoginPage {
+  private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
 
-  constructor(
-    private fb: FormBuilder,
-    private router: Router,
-    private httpSrv: HttpService,
-    private systemSrv: SystemService,
-    private authSrv: AuthService
-  ) { }
+  protected readonly mockLogin = environment.mockLogin;
 
-  ngOnInit() {
-    this.createForm();
-  }
+  protected readonly form = inject(FormBuilder).nonNullable.group({
+    username: ['', Validators.required],
+    password: ['', Validators.required],
+  });
 
-  createForm() {
-    this.formGroup = this.fb.group({
-      username: ['', Validators.required],
-      password: ['', Validators.required]
+  protected login(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    // Los errores de la API los muestra errorInterceptor.
+    this.authService.login(this.form.getRawValue()).subscribe(() => {
+      this.form.reset();
+      void this.router.navigateByUrl(AppRoutes.home, { replaceUrl: true });
     });
   }
-
-  public login() {
-    // Usuario y Contraseña
-    const body: User = this.formGroup.getRawValue();
-    body.id = 1;
-
-    if (body.username === 'admin' && body.password === '1234') {
-      // Asgino Usuario
-      this.authSrv.user = Object.assign(new User(), body);
-      // Guardo el Token en Storage del Navegador
-      this.authSrv.setToken('1234');
-      // Navego Home
-      this.router.navigate([WebpathService.HOME]);
-    }
-  }
-
 }

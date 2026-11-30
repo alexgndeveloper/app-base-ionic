@@ -1,77 +1,48 @@
-import { Component } from '@angular/core';
 import { Location } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { App } from '@capacitor/app';
+import { AlertController, IonApp, IonRouterOutlet, Platform } from '@ionic/angular';
 
-import { AlertController, Platform } from '@ionic/angular';
-import { SplashScreen } from '@ionic-native/splash-screen/ngx';
-import { StatusBar } from '@ionic-native/status-bar/ngx';
+import { MenuComponent } from './components/menu/menu.component';
+import { AppRoutes } from './constants/paths';
+
+// Pantallas en las que el botón atrás de Android pregunta si salir de la app.
+const EXIT_ROUTES: string[] = [AppRoutes.home, AppRoutes.login];
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  styleUrls: ['app.component.scss']
+  imports: [IonApp, IonRouterOutlet, MenuComponent],
 })
 export class AppComponent {
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
+  private readonly alertController = inject(AlertController);
 
-  constructor(
-    private platform: Platform,
-    private splashScreen: SplashScreen,
-    private statusBar: StatusBar,
-
-    private location: Location,
-    public alertController: AlertController
-  ) {
-    this.initializeApp();
-  }
-
-  initializeApp() {
-    this.platform.ready().then(() => {
-      this.statusBar.styleDefault();
-      this.splashScreen.hide();
-    });
-
-    this.platform.backButton.subscribeWithPriority(10, (processNextHandler) => {
-      if (this.location.isCurrentPathEqualTo('/home') || this.location.isCurrentPathEqualTo('/login')) {
-        // Show Exit Alert!
-        this.showExitConfirm();
-        processNextHandler();
+  constructor() {
+    // Los overlays (alerts, modales) y el menú abierto tienen más prioridad,
+    // así que el botón atrás los cierra antes de llegar aquí.
+    inject(Platform).backButton.subscribeWithPriority(10, () => {
+      const path = this.router.url.split(/[?#]/)[0];
+      if (EXIT_ROUTES.includes(path)) {
+        void this.confirmExit();
       } else {
-        // Navigate to back page
         this.location.back();
       }
     });
-
-    this.platform.backButton.subscribeWithPriority(5, () => {
-      this.alertController.getTop().then(r => {
-        if (r) {
-          (navigator as any).app.exitApp();
-        }
-      }).catch(e => {
-        console.log(e);
-      });
-    });
-
   }
 
-  private showExitConfirm() {
-    this.alertController.create({
-      header: 'Salir de la Aplicación',
+  private async confirmExit(): Promise<void> {
+    const alert = await this.alertController.create({
+      header: 'Salir de la aplicación',
       message: '¿Quieres cerrar la aplicación?',
       backdropDismiss: false,
       buttons: [
-        {
-          text: 'No',
-          role: 'cancel',
-          handler: () => { }
-        }, {
-          text: 'Salir',
-          handler: () => {
-            (navigator as any).app.exitApp();
-          }
-        }
-      ]
-    }).then(alert => {
-      alert.present();
+        { text: 'No', role: 'cancel' },
+        { text: 'Salir', handler: () => void App.exitApp() },
+      ],
     });
+    await alert.present();
   }
-
 }

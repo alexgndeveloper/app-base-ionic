@@ -1,5 +1,14 @@
-<ion-item [lines]="linesItem">
-  <ion-label [position]="labelPosition">{{label}}</ion-label>
-  <ion-icon [slot]="iconPosition" [name]="iconName" *ngIf="iconName !== undefined"></ion-icon>
-  <ion-input type="text" color="secondary" [formControl]="control" [clearInput]="cleanInput"></ion-input>
+<ion-item [lines]="lines()">
+  <ion-input
+    [type]="type()"
+    [formControl]="control()"
+    [label]="label()"
+    [labelPlacement]="labelPlacement()"
+    [clearInput]="clearInput()"
+    [errorText]="errorText()"
+  >
+    @if (iconName(); as icon) {
+      <ion-icon [slot]="iconPosition()" [name]="icon" aria-hidden="true"></ion-icon>
+    }
+  </ion-input>
 </ion-item>

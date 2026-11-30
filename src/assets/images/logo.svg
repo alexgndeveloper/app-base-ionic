@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="App Base">
+  <!-- Logo de ejemplo: sustitúyelo por el de tu app. -->
+  <rect width="96" height="96" rx="22" fill="#0054e9"/>
+  <rect x="22" y="22" width="22" height="22" rx="6" fill="#ffffff"/>
+  <rect x="52" y="22" width="22" height="22" rx="6" fill="#ffffff" fill-opacity="0.7"/>
+  <rect x="22" y="52" width="22" height="22" rx="6" fill="#ffffff" fill-opacity="0.7"/>
+  <rect x="52" y="52" width="22" height="22" rx="6" fill="#ffffff" fill-opacity="0.45"/>
+</svg>

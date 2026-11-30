@@ -1,34 +1,22 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { IonButton, IonIcon } from '@ionic/angular';
 
 @Component({
   selector: 'app-button',
   templateUrl: './button.component.html',
-  styleUrls: ['./button.component.scss'],
+  imports: [IonButton, IonIcon],
 })
-export class ButtonComponent implements OnInit {
-  // Label
-  @Input() label: string;
+export class ButtonComponent {
+  public readonly label = input<string>();
   // "primary" | "secondary" | "tertiary" | "success" | "warning" | "danger" | "light" | "medium" | "dark"
-  @Input() color = 'primary';
-  // "button" | "reset" | "submit"
-  @Input() type = 'button';
-  // Deshabilitado
-  @Input() disabled = false;
-  // "block" | "full" | undefined
-  @Input() expand: string;
-  // "clear" | "default" | "outline" | "solid" | undefined
-  @Input() fill: string;
-  // "round" | undefined
-  @Input() shape: string;
-  // "default" | "large" | "small" | undefined
-  @Input() size: string;
-  // Nombre Icono
-  @Input() iconName: string;
-  // Posicion Icono 'start | 'end' | 'icon-only'
-  @Input() iconPosition: string;
-
-  constructor() { }
-
-  ngOnInit() { }
-
+  public readonly color = input<string>('primary');
+  public readonly type = input<'button' | 'reset' | 'submit'>('button');
+  public readonly disabled = input(false);
+  public readonly expand = input<'block' | 'full'>();
+  public readonly fill = input<'clear' | 'default' | 'outline' | 'solid'>();
+  public readonly shape = input<'round'>();
+  public readonly size = input<'default' | 'large' | 'small'>();
+  // Nombre del icono (registrado en icons.ts)
+  public readonly iconName = input<string>();
+  public readonly iconPosition = input<'start' | 'end' | 'icon-only'>('start');
 }

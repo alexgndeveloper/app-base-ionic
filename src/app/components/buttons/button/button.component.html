@@ -1,14 +1,14 @@
 <ion-button
-  [color]="color" 
-  [disabled]="disabled" 
-  [type]="type" 
-  [expand]="expand" 
-  [fill]="fill"
-  [shape]="shape"
-  [size]="size">
-  <ion-icon *ngIf="iconPosition && iconName" 
-    [slot]="iconPosition" 
-    [name]="iconName">
-  </ion-icon>
-  {{label}}
+  [color]="color()"
+  [disabled]="disabled()"
+  [type]="type()"
+  [expand]="expand()"
+  [fill]="fill()"
+  [shape]="shape()"
+  [size]="size()"
+>
+  @if (iconName(); as icon) {
+    <ion-icon [slot]="iconPosition()" [name]="icon" aria-hidden="true"></ion-icon>
+  }
+  {{ label() }}
 </ion-button>

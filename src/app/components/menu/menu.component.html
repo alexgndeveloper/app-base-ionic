@@ -1,19 +1,28 @@
-<ion-menu side="start" menuId="first" contentId="main" swipeGesture="false">
+<!-- El menú solo está activo con sesión iniciada. contentId apunta al ion-router-outlet de app.component.html. -->
+<ion-menu side="start" contentId="main" [swipeGesture]="false" [disabled]="!authService.isLoggedIn()">
   <ion-header>
     <ion-toolbar>
-      <ion-img src="assets/images/logo-dfm-lavaderos.png" style="height: 40px;"></ion-img>
+      <ion-title>Menú</ion-title>
     </ion-toolbar>
   </ion-header>
   <ion-content>
     <ion-list>
-      <ion-menu-toggle>
-        <ion-item *ngFor="let option of optionsMenu" [routerLink]="option.redirecTo" lines="none">
-          <ion-icon slot="start" color="secondary" [name]="option.icon"></ion-icon>
-          <ion-label color="secondary">{{option.name}}</ion-label>
-        </ion-item>
-        <ion-item routerLink="/" lines="none" (click)="authSrv.logout()">
-          <ion-icon slot="start" name="log-out-outline" color="secondary"></ion-icon>
-          <ion-label color="secondary">Cerrar Sesión</ion-label>
+      <ion-menu-toggle [autoHide]="false">
+        @for (option of options(); track option.route) {
+          <ion-item
+            [routerLink]="option.route"
+            routerLinkActive="selected"
+            routerDirection="root"
+            lines="none"
+            detail="false"
+          >
+            <ion-icon slot="start" [name]="option.icon" aria-hidden="true"></ion-icon>
+            <ion-label>{{ option.name }}</ion-label>
+          </ion-item>
+        }
+        <ion-item button lines="none" detail="false" (click)="authService.logout()">
+          <ion-icon slot="start" name="log-out-outline" aria-hidden="true"></ion-icon>
+          <ion-label>Cerrar sesión</ion-label>
         </ion-item>
       </ion-menu-toggle>
     </ion-list>
